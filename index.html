@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TurboVentas Automotriz: Estrategias para Vender Más Repuestos por Redes | AAP — CECAAP x Hugo López</title>
+  <meta name="description" content="Masterclass oficial TurboVentas Automotriz: 10 estrategias, guiones, mensajes de WhatsApp, prompts de IA y plan de 7 días para vender más repuestos por redes. CECAAP — Asociación Automotriz del Perú con Hugo Daniel López Huamán." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: #f8fafc;
+    }
+    section {
+      scroll-margin-top: 5.5rem;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    .slide-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 7.5rem;
+      padding-bottom: 7.5rem;
+    }
+    .prompt-box {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 20px;
+      padding: 2rem;
+      font-family: 'Fira Code', monospace;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a0a] text-slate-100 selection:bg-[#00aeef] selection:text-white">
+  <div id="root"></div>
+
+  <script type="module">
+    import React, { useState } from 'https://esm.sh/react@18.3.1';
+    import { createRoot } from 'https://esm.sh/react-dom@18.3.1/client';
+    import htm from 'https://esm.sh/htm@3.1.1';
+    import {
+      Calendar, Clock, Bot, Smartphone,
+      Video, CheckCircle, ArrowRight, Check,
+      MessageCircle, Award, Wand2, Zap, Users, Layers,
+      Copy, Sparkles, Search, BarChart3, HelpCircle,
+      UserCheck, Wrench, Truck, Radio, Gift, Building2, Car, CheckSquare, ArrowUpRight,
+      ShieldCheck, AlertTriangle, Target, MapPin, TrendingUp, Star, Megaphone, RefreshCw
+    } from 'https://esm.sh/lucide-react@0.454.0?deps=react@18.3.1';
+
+    const html = htm.bind(React.createElement);
+
+    const HUGO_PHOTO = "./hugo-lopez.jpg";
+    const AAP_LOGO = "https://i.postimg.cc/4Ns11VjJ/Mejora-logo-fondo-202604161744.jpg";
+
+    const CopyButton = ({ text, colorClass = "bg-emerald-900/70 hover:bg-emerald-600 text-emerald-200" }) => {
+      const [copied, setCopied] = useState(false);
+      const handleCopy = () => {
+        if (navigator?.clipboard) {
+          navigator.clipboard.writeText(text);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        }
+      };
+      return html`
+        <button
+          onClick=${handleCopy}
+          className=${`absolute top-4 right-4 ${colorClass} px-4 py-2 rounded-xl flex items-center gap-2 font-bold text-xs sm:text-sm transition-colors z-10 shadow-lg`}
+        >
+          ${copied ? html`<${Check} className="w-4 h-4"/>` : html`<${Copy} className="w-4 h-4"/>`}
+          ${copied ? "¡Copiado!" : "Copiar"}
+        </button>
+      `;
+    };
+
+    const Header = () => html`
+      <header className="bg-[#0f172a]/95 backdrop-blur-md text-white fixed w-full top-0 z-50 shadow-2xl border-b-[4px] border-[#f59e0b]">
+        <div className="container mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center max-w-[1750px]">
+          <a href="#inicio" className="flex items-center space-x-4">
+            <div className="bg-white p-2 rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+              <img src=${AAP_LOGO} alt="Logo CEC-AAP" className="h-9 sm:h-11 w-auto object-contain" />
+            </div>
+            <div className="flex flex-col border-l-[3px] border-[#f59e0b] pl-4">
+              <span className="text-xl sm:text-2xl font-black tracking-tighter leading-none flex items-center">
+                TURBO<span className="text-[#00aeef]">VENTAS</span>
+              </span>
+              <span className="text-[11px] font-bold tracking-widest text-[#f59e0b] uppercase mt-1">Repuestos · CEC-AAP</span>
+            </div>
+          </a>
+          <nav className="hidden xl:flex space-x-5 text-xs font-black items-center uppercase tracking-wider text-slate-300">
+            <a href="#idea-central" className="hover:text-white transition-colors">Idea Central</a>
+            <a href="#contexto" className="hover:text-[#00aeef] transition-colors">Por Qué Ahora</a>
+            <a href="#e1" className="hover:text-[#00aeef] transition-colors">TikTok & Cara</a>
+            <a href="#e3" className="hover:text-emerald-400 transition-colors">Video & IA</a>
+            <a href="#e5" className="hover:text-[#f59e0b] transition-colors">Demanda & Google</a>
+            <a href="#e7" className="hover:text-rose-400 transition-colors">Vivo & Ads</a>
+            <a href="#e9" className="hover:text-[#25D366] transition-colors">WhatsApp</a>
+            <a href="#e10" className="hover:text-purple-400 transition-colors">Recompra</a>
+            <a href="#plan-7-dias" className="hover:text-[#f59e0b] transition-colors">Plan 7 Días</a>
+            <a href="#kit" className="bg-[#f59e0b] text-[#0f172a] px-3.5 py-2 rounded-full hover:bg-white transition-colors flex items-center gap-1.5">
+              <${Gift} className="w-3.5 h-3.5"/> Kit TurboVentas
+            </a>
+          </nav>
+        </div>
+      </header>
+    `;
+
+    /* 1. PORTADA LIMPIA Y DE ALTO IMPACTO */
+    const Hero = () => html`
+      <section id="inicio" className="relative bg-[#0f172a] text-white slide-container overflow-hidden pt-32 pb-24">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(0,174,239,0.18),_transparent_55%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(245,158,11,0.12),_transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#1e3a8a]/40 to-[#0f172a]"></div>
+
+        <div className="container mx-auto px-6 relative z-10 flex flex-col justify-center items-center text-center max-w-[1300px]">
+          <div className="inline-flex flex-wrap justify-center items-center gap-3 bg-white/10 border border-white/20 backdrop-blur-md text-white text-sm sm:text-base font-bold px-6 py-2.5 rounded-full uppercase tracking-widest mb-8 animate-fade-in-up" style=${{ animationDelay: '0.1s' }}>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#00aeef]"></span>
+            Asociación Automotriz del Perú — CEC-AAP · Masterclass · 1h 30m
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black mb-6 leading-[1.06] tracking-tight animate-fade-in-up" style=${{ animationDelay: '0.2s' }}>
+            TURBOVENTAS AUTOMOTRIZ: <br className="hidden sm:block"/>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00aeef] via-[#38bdf8] to-[#f59e0b]">
+              VENDE MÁS REPUESTOS POR REDES
+            </span>
+          </h1>
+
+          <p className="text-xl sm:text-2xl md:text-3xl text-slate-300 font-normal mb-10 max-w-4xl animate-fade-in-up leading-relaxed" style=${{ animationDelay: '0.3s' }}>
+            10 estrategias conectadas para acompañar a tu cliente desde que busca una solución en TikTok hasta que vuelve a comprarte.
+          </p>
+
+          <div className="bg-[#16161a]/90 border-2 border-[#f59e0b]/60 px-8 py-4 rounded-full mb-12 animate-fade-in-up shadow-[0_0_40px_rgba(245,158,11,0.18)]" style=${{ animationDelay: '0.35s' }}>
+            <p className="text-lg sm:text-2xl font-black text-[#f59e0b]">
+              «Mándame tu placa y te confirmo si le queda»
+            </p>
+          </div>
+
+          <div className="bg-slate-900/85 border-2 border-[#00aeef]/50 p-6 sm:p-8 rounded-[3.5rem] shadow-2xl backdrop-blur-md inline-flex flex-col sm:flex-row items-center gap-6 animate-fade-in-up" style=${{ animationDelay: '0.4s' }}>
+            <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-full border-[4px] border-[#00aeef] overflow-hidden shadow-[0_0_30px_rgba(0,174,239,0.4)] bg-white">
+              <img src=${HUGO_PHOTO} alt="Hugo Daniel López Huamán" className="w-full h-full object-cover object-top" />
+            </div>
+            <div className="text-center sm:text-left sm:pr-6">
+              <p className="text-xs sm:text-sm text-[#00aeef] font-black uppercase tracking-widest mb-1">Docente · Masterclass Oficial</p>
+              <p className="text-2xl sm:text-3xl text-white font-black tracking-tight">Hugo Daniel López Huamán</p>
+              <p className="text-sm sm:text-base text-[#f59e0b] font-semibold mt-1">17 de diciembre de 2026 · CEC-AAP</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    /* 2. LA IDEA CENTRAL */
+    const SeccionIdeaCentral = () => html`
+      <section id="idea-central" className="bg-[#0a0a0a] border-t border-slate-800 slide-container">
+        <div className="container mx-auto px-6 max-w-[1400px]">
+          <div className="text-center mb-16">
+            <span className="text-sm font-black text-[#f59e0b] uppercase tracking-[0.2em] block mb-3">La Idea Central</span>
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-6">
+              Nadie busca un repuesto:<br/>busca que su carro deje de sonar.
+            </h2>
+            <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
+              La mayoría de tiendas publica la pieza y el precio. El cliente, en cambio, piensa en el problema y tiene una gran duda: <strong className="text-white">«¿le quedará a mi carro?»</strong>.
+            </p>
+          </div>
+
+          <div className="bg-gradient-to-r from-[#1e3a8a]/50 via-slate-900 to-[#1e3a8a]/40 border-2 border-[#00aeef]/50 rounded-[2.5rem] p-8 md:p-12 text-center shadow-2xl mb-16">
+            <span className="text-xs font-black uppercase tracking-widest text-[#00aeef] block mb-3">La frase que guía toda la venta</span>
+            <p className="text-2xl sm:text-4xl md:text-5xl font-black text-white">
+              «Mándame tu placa y te confirmo si le queda».
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-10">
+            <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+              <span className="text-xs font-black uppercase tracking-widest text-[#25D366] block mb-2">Entregables Prácticos</span>
+              <h3 className="text-2xl md:text-3xl font-black text-white mb-6">Qué te llevas de esta Masterclass</h3>
+              <div className="space-y-4">
+                ${[
+                  "Un plan con 10 estrategias aplicadas a tu propio repuesto.",
+                  "Un guion de 30 segundos listo para grabar con tu celular.",
+                  "Mensajes de WhatsApp para atender, cotizar y hacer seguimiento.",
+                  "Un plan de 7 días para empezar a ejecutar mañana mismo."
+                ].map((item, i) => html`
+                  <div key=${i} className="bg-[#16161a] border border-slate-800 p-5 rounded-2xl flex items-start gap-4">
+                    <${CheckCircle} className="w-6 h-6 text-[#25D366] shrink-0 mt-0.5"/>
+                    <p className="text-base sm:text-lg text-slate-100 font-semibold">${item}</p>
+                  </div>
+                `)}
+              </div>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl flex flex-col justify-between">
+              <div>
+                <span className="text-xs font-black uppercase tracking-widest text-[#00aeef] block mb-2">Aplicación por Rol</span>
+                <h3 className="text-2xl md:text-3xl font-black text-white mb-6">¿Para quién es este sistema?</h3>
+                <div className="space-y-5">
+                  <div className="bg-[#16161a] border-l-4 border-[#00aeef] p-5 rounded-2xl">
+                    <h4 className="text-lg font-black text-[#00aeef] mb-1">Vendedores</h4>
+                    <p className="text-base text-slate-200">Para conseguir clientes propios usando el celular y su conocimiento técnico.</p>
+                  </div>
+                  <div className="bg-[#16161a] border-l-4 border-[#f59e0b] p-5 rounded-2xl">
+                    <h4 className="text-lg font-black text-[#f59e0b] mb-1">Jefes y dueños de tienda</h4>
+                    <p className="text-base text-slate-200">Para ordenar al equipo, proteger el número comercial y medir qué trae ventas reales.</p>
+                  </div>
+                  <div className="bg-[#16161a] border-l-4 border-[#25D366] p-5 rounded-2xl">
+                    <h4 className="text-lg font-black text-[#25D366] mb-1">Equipos de Marketing</h4>
+                    <p className="text-base text-slate-200">Para pasar de publicar piezas sueltas a generar consultas y cotizaciones calificadas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    /* 3. POR QUÉ AHORA Y EL MAPA DE LAS 10 ESTRATEGIAS */
+    const SeccionContextoYMapa = () => {
+      const datosMercado = [
+        {
+          cifra: "14,5 años",
+          titulo: "Antigüedad promedio de vehículos livianos en Perú",
+          fuente: "AAP, mayo de 2026",
+          significado: "Un parque con años encima necesita mantenimiento y reposición constante.",
+          color: "border-[#00aeef] text-[#00aeef]"
+        },
+        {
+          cifra: "+11,1 %",
+          titulo: "Crecimiento en importación de suministros automotores",
+          fuente: "Ene–Oct 2026 vs. 2025 · AAP / SUNAT",
+          significado: "Entra más producto al país: hay demanda activa, pero también más competencia.",
+          color: "border-[#f59e0b] text-[#f59e0b]"
+        },
+        {
+          cifra: "+29,5 %",
+          titulo: "Categorías que más crecen en importación",
+          fuente: "AAP / SUNAT (Ene–Oct 2026)",
+          significado: "Carrocería +29,5 % · Lubricantes +22,7 % · Partes eléctricas +13,6 % · Filtros +11,0 %.",
+          color: "border-[#25D366] text-[#25D366]"
+        },
+        {
+          cifra: "32,7 M",
+          titulo: "Alcance publicitario en TikTok Perú (18+)",
+          fuente: "DataReportal, octubre de 2026",
+          significado: "TikTok lidera frente a Facebook (24,5 M) e Instagram (12,1 M).* Estimación por plataforma, no personas únicas.",
+          color: "border-purple-500 text-purple-400"
+        }
+      ];
+
+      const etapasMapa = [
+        {
+          etapa: "1. Que te descubran",
+          col: "border-[#00aeef] text-[#00aeef]",
+          items: [
+            "1. TikTok primero",
+            "2. Una cara visible",
+            "3. La fórmula del video",
+            "4. Producir sin tiempo (IA)",
+            "5. Anticiparse a la demanda"
+          ]
+        },
+        {
+          etapa: "2. Que confíen",
+          col: "border-[#f59e0b] text-[#f59e0b]",
+          items: [
+            "6. Reputación en Google",
+            "7. Ventas en vivo (LIVE)"
+          ]
+        },
+        {
+          etapa: "3. Que compren",
+          col: "border-[#25D366] text-[#25D366]",
+          items: [
+            "8. Publicidad sobre lo que ya funcionó",
+            "9. WhatsApp que vende"
+          ]
+        },
+        {
+          etapa: "4. Que vuelvan",
+          col: "border-purple-500 text-purple-400",
+          items: [
+            "10. Recompra y recomendación"
+          ]
+        }
+      ];
+
+      return html`
+        <section id="contexto" className="bg-[#111827] border-t-4 border-[#00aeef] slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-16">
+              <span className="text-sm font-black text-[#00aeef] uppercase tracking-[0.2em] block mb-3">Contexto del Mercado Peruano 2026</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Por Qué Ahora y el Mapa de las 10 Estrategias</h2>
+              <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+                Hay mercado en crecimiento, pero también más competencia. El reto es conectar las 4 etapas en una sola venta.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8 mb-16">
+              ${datosMercado.map((d, i) => html`
+                <div key=${i} className=${`bg-slate-900 border-l-4 ${d.color.split(' ')[0]} rounded-3xl p-8 shadow-xl`}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                    <span className=${`text-4xl sm:text-5xl font-black ${d.color.split(' ')[1]}`}>${d.cifra}</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">${d.fuente}</span>
+                  </div>
+                  <h3 className="text-xl font-black text-white mb-2">${d.titulo}</h3>
+                  <p className="text-base text-slate-300 leading-relaxed">${d.significado}</p>
+                </div>
+              `)}
+            </div>
+
+            <div className="bg-[#16161a] border border-slate-800 rounded-[2.5rem] p-8 md:p-12 shadow-2xl">
+              <div className="text-center mb-10">
+                <span className="text-xs font-black uppercase tracking-widest text-[#f59e0b] block mb-2">El Mapa Completo</span>
+                <h3 className="text-2xl md:text-4xl font-black text-white mb-3">10 Estrategias, Una Sola Venta</h3>
+                <p className="text-base sm:text-lg text-slate-300">
+                  <strong>Caso ilustrativo que acompaña las 10 estrategias:</strong> una tienda de ejemplo en Surquillo vende <strong>pastillas de freno para un Toyota Yaris 2018</strong>.
+                </p>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${etapasMapa.map((m, i) => html`
+                  <div key=${i} className=${`bg-slate-900 border-2 ${m.col.split(' ')[0]} p-6 rounded-3xl`}>
+                    <h4 className=${`text-lg font-black uppercase mb-4 ${m.col.split(' ')[1]}`}>${m.etapa}</h4>
+                    <ul className="space-y-2.5 text-sm sm:text-base text-slate-200 font-semibold">
+                      ${m.items.map((it, j) => html`<li key=${j}>• ${it}</li>`)}
+                    </ul>
+                  </div>
+                `)}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 4. ESTRATEGIA 1 · SI ELIGES UNA SOLA RED, QUE SEA TIKTOK */
+    const SeccionEstrategia1 = () => {
+      const plantillaBio = "[Qué vendes] para [marcas] · [Distrito] · [Qué debe hacer el cliente]\nEjemplo: Frenos para Toyota, Kia y Hyundai · Surquillo · Mándanos tu placa y confirmamos si le queda";
+
+      const antesDespues = [
+        ["Nombre", "Inversiones JMR SAC", "Repuestos JMR · Frenos y suspensión"],
+        ["Foto", "Logo ilegible", "Rostro del vendedor o logo muy simple"],
+        ["Descripción", "«Calidad y garantía»", "«Frenos para Toyota, Kia y Hyundai · Surquillo · Mándanos tu placa y confirmamos si le queda»"],
+        ["Videos fijados", "Ninguno", "1. Quiénes somos · 2. Cómo llegar · 3. Cómo pedir tu repuesto"]
+      ];
+
+      return html`
+        <section id="e1" className="bg-[#0a0a0a] border-t-4 border-[#00aeef] slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-[#00aeef] uppercase tracking-[0.2em] block mb-3">Estrategia 1 · Que te Descubran</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Si Eliges Una Sola Red, que Sea TikTok</h2>
+              <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+                <strong className="text-white">En una frase:</strong> el cliente ya pasa tiempo ahí, y ahí también busca soluciones para su vehículo.
+              </p>
+            </div>
+
+            <div className="bg-rose-950/30 border border-rose-500/40 rounded-3xl p-6 md:p-8 mb-12 flex items-start gap-4">
+              <${AlertTriangle} className="w-8 h-8 text-rose-400 shrink-0 mt-0.5"/>
+              <div>
+                <span className="text-xs font-black uppercase tracking-widest text-rose-400 block mb-1">El Error Común</span>
+                <p className="text-lg text-slate-100 font-semibold">Abrir cuentas en todas las redes, subir el mismo flyer a todas y abandonarlas al mes.</p>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-7 mb-12">
+              <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2rem]">
+                <span className="text-xs font-black uppercase text-[#00aeef] block mb-2">Paso 1</span>
+                <h3 className="text-xl font-black text-white mb-3">Crea una cuenta de empresa</h3>
+                <p className="text-base text-slate-300 leading-relaxed">
+                  Da acceso a herramientas comerciales y enlace directo. Solo permite música comercial, lo cual no es un problema: <strong>en repuestos, lo que vende es la voz y la pieza.</strong>
+                </p>
+              </div>
+              <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2rem]">
+                <span className="text-xs font-black uppercase text-[#00aeef] block mb-2">Paso 2</span>
+                <h3 className="text-xl font-black text-white mb-3">Ordena el perfil en 5 segundos</h3>
+                <p className="text-base text-slate-300 leading-relaxed">
+                  Quien entra debe entender de inmediato qué repuestos vendes, para qué marcas, en qué distrito estás y cómo escribirte.
+                </p>
+              </div>
+              <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2rem]">
+                <span className="text-xs font-black uppercase text-[#00aeef] block mb-2">Paso 3</span>
+                <h3 className="text-xl font-black text-white mb-3">Publica con constancia</h3>
+                <p className="text-base text-slate-300 leading-relaxed">
+                  <strong>Tres videos por semana</strong>, sostenidos durante tres meses, generan más clientes que subir veinte videos en una sola semana y desaparecer.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl mb-10 overflow-x-auto">
+              <h3 className="text-2xl font-black text-white mb-6">El Perfil de TikTok: Antes y Después</h3>
+              <table className="w-full text-left border-collapse text-sm sm:text-base">
+                <thead>
+                  <tr className="border-b-2 border-slate-700 text-slate-400 uppercase text-xs">
+                    <th className="py-3 px-4">Elemento</th>
+                    <th className="py-3 px-4 text-rose-400">Antes</th>
+                    <th className="py-3 px-4 text-[#25D366]">Después</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800">
+                  ${antesDespues.map(([el, ant, desp], i) => html`
+                    <tr key=${i}>
+                      <td className="py-3.5 px-4 font-bold text-white">${el}</td>
+                      <td className="py-3.5 px-4 text-slate-400">${ant}</td>
+                      <td className="py-3.5 px-4 text-emerald-300 font-semibold">${desp}</td>
+                    </tr>
+                  `)}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="prompt-box relative p-7 border-2 border-[#f59e0b]">
+              <${CopyButton} text=${plantillaBio} />
+              <span className="text-xs font-black uppercase tracking-widest text-[#f59e0b] block mb-2 pr-24">Tu Tarea de la Estrategia 1</span>
+              <p className="text-base text-amber-200 whitespace-pre-line leading-relaxed">${plantillaBio}</p>
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 5. ESTRATEGIA 2 · PONLE CARA A TU MARCA */
+    const SeccionEstrategia2 = () => html`
+      <section id="e2" className="bg-[#111827] border-t border-slate-800 slide-container">
+        <div className="container mx-auto px-6 max-w-[1400px]">
+          <div className="text-center mb-14">
+            <span className="text-sm font-black text-[#00aeef] uppercase tracking-[0.2em] block mb-3">Estrategia 2 · Que te Descubran</span>
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Ponle Cara a tu Marca</h2>
+            <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+              <strong className="text-white">En una frase:</strong> la gente le compra a una persona que sabe, no a un logo.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-10 mb-12">
+            <div className="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl flex flex-col justify-between">
+              <div>
+                <p className="text-lg text-slate-200 leading-relaxed mb-6">
+                  En toda tienda de repuestos ya existe esa persona: el dueño, el vendedor antiguo o quien reconoce la pieza con solo verla. Esa experiencia es tu mejor contenido y hoy está escondida detrás del mostrador.
+                </p>
+                <div className="bg-rose-950/30 border border-rose-500/40 p-5 rounded-2xl mb-6 text-base text-rose-200">
+                  <strong className="text-rose-400 block text-xs uppercase mb-1">El Error Común</strong>
+                  Esperar a tener cámara profesional, estudio o «alguien que sepa hablar».
+                </div>
+                <h3 className="text-xl font-black text-[#00aeef] mb-4">5 Temas que esa Persona Puede Explicar</h3>
+                <ul className="space-y-2.5 text-base text-slate-200 font-medium">
+                  <li>1. Quién es y cuántos años lleva en el rubro.</li>
+                  <li>2. Cómo llegar exactamente a la tienda.</li>
+                  <li>3. Qué repuestos y qué marcas trabajan.</li>
+                  <li>4. Cómo distinguir una pieza original de una falsa.</li>
+                  <li>5. Qué preguntas le hacen todos los días en el mostrador.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col justify-between gap-8">
+              <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 shadow-xl overflow-x-auto">
+                <h3 className="text-2xl font-black text-white mb-5">Cuenta de la Tienda vs. Cuenta del Vendedor</h3>
+                <table className="w-full text-left border-collapse text-sm sm:text-base">
+                  <thead>
+                    <tr className="border-b-2 border-slate-700 text-slate-400 uppercase text-xs">
+                      <th className="py-3 px-3">Aspecto</th>
+                      <th className="py-3 px-3 text-[#00aeef]">Cuenta de la tienda</th>
+                      <th className="py-3 px-3 text-[#25D366]">Cuenta del vendedor</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800">
+                    <tr>
+                      <td className="py-3.5 px-3 font-bold text-white">Qué muestra</td>
+                      <td className="py-3.5 px-3 text-slate-200">Marcas, stock, ubicación, respaldo</td>
+                      <td className="py-3.5 px-3 text-slate-200">Consejos, casos del día, trato cercano</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-3 font-bold text-white">Qué logra</td>
+                      <td className="py-3.5 px-3 text-sky-300 font-semibold">Confianza en la empresa</td>
+                      <td className="py-3.5 px-3 text-emerald-300 font-semibold">Cercanía y clientes propios</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3.5 px-3 font-bold text-white">Qué debe cuidar</td>
+                      <td className="py-3.5 px-3 text-slate-300">No volverse un catálogo frío</td>
+                      <td className="py-3.5 px-3 text-slate-300">Avisar cuando el contenido es promocional</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="bg-amber-950/30 border-2 border-[#f59e0b]/60 rounded-[2rem] p-7">
+                <span className="text-xs font-black uppercase tracking-widest text-[#f59e0b] block mb-2">Regla de Oro para Jefes y Dueños</span>
+                <p className="text-base text-white font-semibold leading-relaxed mb-4">
+                  Antes de empezar, dejen por escrito: <strong>de quién es la cuenta, qué número de WhatsApp se muestra, quién atiende a esos clientes y qué ocurre si el vendedor se retira.</strong>
+                </p>
+                <div className="bg-slate-950/80 p-4 rounded-xl text-sm text-amber-200 font-bold">
+                  ✏️ Tu tarea: escribe el nombre de la persona que será la cara de tu marca y el primer tema que va a explicar.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    /* 6. ESTRATEGIA 3 · LA FÓRMULA DEL VIDEO QUE VENDE */
+    const SeccionEstrategia3 = () => {
+      const ejemploVideo = "«¿Tu carro chilla cuando frenas? Puede que las pastillas ya estén gastadas, y si las dejas así, podrías terminar dañando también el disco. Mira la diferencia: esta ya casi no tiene material y esta es nueva. Antes de comprar, pide que tu técnico las revise, porque no todos los ruidos vienen de ahí. Nosotros trabajamos con varias marcas y verificamos la medida antes de que pagues. Mándame tu placa por WhatsApp y te confirmo si le queda.»";
+
+      const formula30 = [
+        ["0–3 s", "Gancho", "El síntoma, en forma de pregunta", "Rostro y pieza en la mano"],
+        ["3–10 s", "Consecuencia", "Por qué no conviene ignorarlo", "La pieza desgastada de cerca"],
+        ["10–20 s", "Solución", "Qué revisar y qué pieza corresponde", "Gastada y nueva, lado a lado"],
+        ["20–25 s", "Confianza", "Marca, garantía o años de experiencia", "El almacén, el empaque o el taller"],
+        ["25–30 s", "Llamado", "«Mándame tu placa y te confirmo si le queda»", "El vendedor mira a la cámara"]
+      ];
+
+      const compradores = [
+        ["Dueño del carro", "No equivocarse y sentirse seguro", "«¿Tu carro chilla al frenar?»"],
+        ["Taller mecánico", "Stock, rapidez y precio por volumen", "«Maestro, ¿tienes el carro en el elevador y no encuentras la pieza?»"],
+        ["Empresa con flota", "Que la unidad no se detenga", "«Cada día que tu camioneta está parada, dejas de trabajar»"]
+      ];
+
+      return html`
+        <section id="e3" className="bg-[#0a0a0a] border-t-4 border-emerald-500 slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-emerald-400 uppercase tracking-[0.2em] block mb-3">Estrategia 3 · Que te Descubran</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-6">La Fórmula del Video que Vende (30 Segundos)</h2>
+              <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+                <strong className="text-white">En una frase:</strong> empieza por el problema, muestra la pieza y termina pidiendo la placa. <span className="text-rose-400">Nunca empieces con «Hola, amigos, bienvenidos a nuestra tienda».</span>
+              </p>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl mb-12 overflow-x-auto">
+              <h3 className="text-2xl font-black text-white mb-6">Estructura Segundo a Segundo</h3>
+              <table className="w-full text-left border-collapse text-sm sm:text-base">
+                <thead>
+                  <tr className="border-b-2 border-slate-700 text-slate-400 uppercase text-xs">
+                    <th className="py-3 px-4">Segundos</th>
+                    <th className="py-3 px-4 text-emerald-400">Parte</th>
+                    <th className="py-3 px-4">Qué se dice</th>
+                    <th className="py-3 px-4 text-[#00aeef]">Qué se ve</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800">
+                  ${formula30.map(([s, p, d, v], i) => html`
+                    <tr key=${i}>
+                      <td className="py-3.5 px-4 font-mono font-black text-white">${s}</td>
+                      <td className="py-3.5 px-4 font-black text-emerald-300">${p}</td>
+                      <td className="py-3.5 px-4 text-slate-200">${d}</td>
+                      <td className="py-3.5 px-4 text-sky-300 font-medium">${v}</td>
+                    </tr>
+                  `)}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="prompt-box relative p-8 mb-12 border-2 border-emerald-500/60">
+              <${CopyButton} text=${ejemploVideo} />
+              <span className="text-xs font-black uppercase tracking-widest text-emerald-400 block mb-3 pr-24">Ejemplo Completo (Pastillas de Freno · Toyota Yaris 2018)</span>
+              <p className="text-base sm:text-lg text-emerald-200 leading-relaxed">${ejemploVideo}</p>
+            </div>
+
+            <div className="grid lg:grid-cols-12 gap-8 mb-10">
+              <div className="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8">
+                <h3 className="text-2xl font-black text-white mb-5">Los Tres Compradores: Una Pieza, Tres Mensajes</h3>
+                <div className="space-y-4">
+                  ${compradores.map(([c, pr, ini], i) => html`
+                    <div key=${i} className="bg-[#16161a] border border-slate-800 p-5 rounded-2xl">
+                      <span className="text-base font-black text-[#00aeef] block mb-1">${c} <span className="text-slate-400 font-normal text-sm">· Le preocupa: ${pr}</span></span>
+                      <p className="text-base text-white font-bold">${ini}</p>
+                    </div>
+                  `)}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-2xl font-black text-white mb-4">7 Temas para No Quedarte sin Ideas</h3>
+                  <ol className="space-y-2 text-sm sm:text-base text-slate-200 mb-6">
+                    <li>1. <strong>Síntomas:</strong> ruidos, vibraciones, luces del tablero.</li>
+                    <li>2. <strong>Comparaciones:</strong> gastada y nueva, original y alternativa.</li>
+                    <li>3. <strong>Cómo reconocer una pieza falsa.</strong></li>
+                    <li>4. <strong>Cómo llegar:</strong> recorrido desde una avenida conocida.</li>
+                    <li>5. <strong>Por qué comprar aquí:</strong> experiencia, verificación, garantía.</li>
+                    <li>6. <strong>Difíciles de conseguir:</strong> «Esto es lo que casi nadie tiene».</li>
+                    <li>7. <strong>Respuestas a comentarios:</strong> cada «¿tienes para Hilux 2015?» es un video.</li>
+                  </ol>
+                </div>
+                <div className="bg-[#16161a] border-l-4 border-[#00aeef] p-4 rounded-xl text-sm text-slate-200">
+                  <strong>Cómo grabarlo con el celular:</strong> Vertical, a la altura de los ojos, luz de frente, cerca del micrófono (lejos del ruido), toma del rostro + pieza + local, y texto grande con síntoma y modelos.
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-amber-950/30 border border-[#f59e0b]/60 p-5 rounded-2xl text-center text-base text-amber-200 font-bold">
+              ✏️ Tu tarea: escribe solo la primera frase de tu video. Debe contener un síntoma, no el nombre de la pieza.
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 7. ESTRATEGIA 4 · PRODUCE AUNQUE NO TENGAS TIEMPO (GOOGLE FLOW) */
+    const SeccionEstrategia4 = () => html`
+      <section id="e4" className="bg-[#111827] border-t-4 border-purple-500 slide-container">
+        <div className="container mx-auto px-6 max-w-[1400px]">
+          <div className="text-center mb-14">
+            <span className="text-sm font-black text-purple-400 uppercase tracking-[0.2em] block mb-3">Estrategia 4 · Que te Descubran</span>
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Produce Aunque No Tengas Tiempo</h2>
+            <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+              <strong className="text-white">En una frase:</strong> la inteligencia artificial te ayuda a producir; tu experiencia sigue siendo lo que convence. <span className="text-rose-400">Error común: dejar de publicar porque «hoy hubo mucha atención».</span>
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-10 mb-12">
+            <div className="lg:col-span-6 bg-slate-900 border-2 border-purple-500/50 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+              <span className="text-xs font-black uppercase tracking-widest text-purple-400 block mb-2">Paso a Paso con Google Flow</span>
+              <h3 className="text-2xl md:text-3xl font-black text-white mb-6">Cómo Crear Videos con tu Avatar Digital</h3>
+              <ol className="space-y-4 text-base text-slate-200">
+                <li className="bg-[#16161a] p-4 rounded-2xl border border-slate-800"><strong>1. Crea tu avatar:</strong> una versión digital de ti con tu propia imagen y autorización.</li>
+                <li className="bg-[#16161a] p-4 rounded-2xl border border-slate-800"><strong>2. Divide tu guion:</strong> escribe 30 segundos y pártelo en clips de hasta 10 segundos.</li>
+                <li className="bg-[#16161a] p-4 rounded-2xl border border-slate-800"><strong>3. Mezcla IA + realidad:</strong> genera cada clip y únelo con tomas reales de la pieza y de la tienda.</li>
+                <li className="bg-[#16161a] p-4 rounded-2xl border border-slate-800"><strong>4. Revisa el rigor técnico:</strong> confirma que todo lo que dice el avatar sea correcto.</li>
+                <li className="bg-[#16161a] p-4 rounded-2xl border border-slate-800"><strong>5. Transparencia:</strong> activa en TikTok la etiqueta de contenido generado con IA.</li>
+              </ol>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col justify-between gap-8">
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div className="bg-slate-900 border-2 border-[#25D366]/60 p-7 rounded-[2rem]">
+                  <h4 className="text-xl font-black text-[#25D366] mb-4">✅ Úsalo para</h4>
+                  <ul className="space-y-3 text-base text-slate-200">
+                    <li>• Explicar consejos, anunciar novedades y resolver dudas frecuentes.</li>
+                    <li>• Ahorrar tiempo cuando no puedes grabar en tienda.</li>
+                    <li>• Probar varios ganchos para un mismo repuesto.</li>
+                  </ul>
+                </div>
+
+                <div className="bg-slate-900 border-2 border-rose-500/60 p-7 rounded-[2rem]">
+                  <h4 className="text-xl font-black text-rose-400 mb-4">❌ No lo uses para</h4>
+                  <ul className="space-y-3 text-base text-slate-200">
+                    <li>• Inventar clientes o testimonios falsos.</li>
+                    <li>• Mostrar una pieza que no es la que entregas.</li>
+                    <li>• Usar el rostro o la voz de otra persona sin permiso.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="bg-[#16161a] border-l-4 border-purple-400 p-7 rounded-2xl">
+                <span className="text-xs font-black uppercase text-purple-400 block mb-2">La Mezcla Recomendada</span>
+                <p className="text-lg text-white font-bold leading-relaxed mb-4">
+                  El avatar explica el problema y la cámara real muestra la pieza física. Así ahorras tiempo sin perder credibilidad.
+                </p>
+                <p className="text-sm text-amber-200 font-bold">
+                  ✏️ Tu tarea: elige un video que puedas delegar al avatar y otro que debas grabar tú.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    /* 8. ESTRATEGIA 5 · ANTICÍPATE A LA DEMANDA */
+    const SeccionEstrategia5 = () => html`
+      <section id="e5" className="bg-[#0a0a0a] border-t-4 border-[#00aeef] slide-container">
+        <div className="container mx-auto px-6 max-w-[1400px]">
+          <div className="text-center mb-14">
+            <span className="text-sm font-black text-[#00aeef] uppercase tracking-[0.2em] block mb-3">Estrategia 5 · Que te Descubran</span>
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Anticípate a la Demanda</h2>
+            <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+              <strong className="text-white">En una frase:</strong> deja de adivinar qué publicar y mira qué está buscando la gente. <span className="text-rose-400">Error común: publicar lo que sobra en el almacén en lugar de lo que el cliente necesita hoy.</span>
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <div className="bg-slate-900 border-2 border-[#00aeef]/60 p-8 rounded-[2.5rem] shadow-xl">
+              <span className="text-xs font-black uppercase text-[#00aeef] block mb-2">Herramienta Gratuita 1</span>
+              <h3 className="text-2xl font-black text-white mb-3">Creator Search Insights</h3>
+              <p className="text-sm font-bold text-sky-300 mb-3">¿Qué busca la gente en TikTok y casi nadie explica?</p>
+              <p className="text-base text-slate-300 leading-relaxed">
+                Escribe «Creator Search Insights» en el buscador de TikTok, ábrelo y activa el <strong>filtro de brecha de contenido</strong>.
+              </p>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2.5rem] shadow-xl">
+              <span className="text-xs font-black uppercase text-[#25D366] block mb-2">Herramienta Gratuita 2</span>
+              <h3 className="text-2xl font-black text-white mb-3">Google Search Console</h3>
+              <p className="text-sm font-bold text-emerald-300 mb-3">¿Con qué palabras llegan a mi TikTok desde Google?</p>
+              <p className="text-base text-slate-300 leading-relaxed">
+                Agrega tu cuenta de TikTok como propiedad y autoriza la conexión: <strong>no necesitas página web</strong>.
+              </p>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2.5rem] shadow-xl">
+              <span className="text-xs font-black uppercase text-[#f59e0b] block mb-2">Herramienta Gratuita 3</span>
+              <h3 className="text-2xl font-black text-white mb-3">Google Trends</h3>
+              <p className="text-sm font-bold text-amber-300 mb-3">¿En qué región del Perú interesa más un tema?</p>
+              <p className="text-base text-slate-300 leading-relaxed">
+                Escribe el repuesto, elige <strong>Perú</strong> y compara el interés entre regiones y meses del año.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 mb-10">
+            <h3 className="text-2xl font-black text-white mb-6">Cómo Convertir una Búsqueda en un Video</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div className="bg-[#16161a] p-5 rounded-2xl border border-slate-800">
+                <span className="text-xs font-black uppercase text-slate-400 block mb-1">1. Búsqueda real</span>
+                <p className="text-base font-bold text-white">«ruido al frenar»</p>
+              </div>
+              <div className="bg-[#16161a] p-5 rounded-2xl border border-slate-800">
+                <span className="text-xs font-black uppercase text-[#00aeef] block mb-1">2. Gancho hablado</span>
+                <p className="text-base font-bold text-sky-300">«¿Tu carro suena al frenar? Revisa esto primero»</p>
+              </div>
+              <div className="bg-[#16161a] p-5 rounded-2xl border border-slate-800">
+                <span className="text-xs font-black uppercase text-[#f59e0b] block mb-1">3. Texto en pantalla</span>
+                <p className="text-base font-bold text-amber-300">«Ruido al frenar · Toyota Yaris»</p>
+              </div>
+              <div className="bg-[#16161a] p-5 rounded-2xl border border-slate-800">
+                <span className="text-xs font-black uppercase text-[#25D366] block mb-1">4. Descripción</span>
+                <p className="text-sm text-emerald-300">«Por qué suena tu carro al frenar y qué pastillas usa el Toyota Yaris. Estamos en Surquillo».</p>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-[#16161a] border-l-4 border-[#00aeef] p-5 rounded-2xl">
+                <strong className="text-[#00aeef] block mb-1">La fórmula para que te encuentren:</strong>
+                <p className="text-base text-white font-bold">síntoma o pieza + modelo + año + distrito</p>
+                <p className="text-sm text-slate-400 mt-1">Dila en voz alta, escríbela en pantalla y repítela en la descripción.</p>
+              </div>
+              <div className="bg-[#16161a] border-l-4 border-[#f59e0b] p-5 rounded-2xl">
+                <strong className="text-[#f59e0b] block mb-1">Anticiparse también es mirar el calendario:</strong>
+                <p className="text-sm text-slate-200">Viajes largos de fin de año, temporada de lluvias, calor o inicio de clases. Publica antes, cuando el cliente todavía está a tiempo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-amber-950/30 border border-[#f59e0b]/60 p-5 rounded-2xl text-center text-base text-amber-200 font-bold">
+            ✏️ Tu tarea: escribe el título de un video con la fórmula síntoma o pieza + modelo + año + distrito.
+          </div>
+        </div>
+      </section>
+    `;
+
+    /* 9. ESTRATEGIA 6 · REPUTACIÓN EN GOOGLE */
+    const SeccionEstrategia6 = () => {
+      const msgResena = "Gracias por tu compra, Carlos. ¿La pieza le quedó bien a tu carro? Si tienes un minuto, cuéntanos tu experiencia aquí: [enlace]. Así ayudas a otros conductores a elegir.";
+
+      return html`
+        <section id="e6" className="bg-[#111827] border-t-4 border-[#f59e0b] slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-[#f59e0b] uppercase tracking-[0.2em] block mb-3">Estrategia 6 · Que Confíen</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Reputación en Google</h2>
+              <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+                <strong className="text-white">En una frase:</strong> TikTok hace que te descubran y Google ayuda a que confíen.
+              </p>
+            </div>
+
+            <div className="grid lg:grid-cols-12 gap-10 mb-10">
+              <div className="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+                <span className="text-xs font-black uppercase text-[#f59e0b] block mb-2">Tu Perfil de Empresa en Google, Paso a Paso</span>
+                <h3 className="text-2xl font-black text-white mb-6">6 Acciones para Aparecer en Búsqueda y Maps</h3>
+                <ol className="space-y-3.5 text-base text-slate-200 mb-6">
+                  <li><strong>1.</strong> Reclama o crea el perfil y verifica el negocio.</li>
+                  <li><strong>2.</strong> Elige la categoría correcta (ej. tienda de repuestos para automóviles).</li>
+                  <li><strong>3.</strong> Completa dirección, horario real, teléfono y marcas que trabajas.</li>
+                  <li><strong>4.</strong> Sube fotos reales: fachada, mostrador, almacén y equipo.</li>
+                  <li><strong>5.</strong> Publica novedades (puedes reutilizar los temas de tus videos).</li>
+                  <li><strong>6.</strong> Pide reseñas y responde todas, también las negativas.</li>
+                </ol>
+                <p className="text-sm text-slate-400 bg-[#16161a] p-4 rounded-xl border border-slate-800">
+                  Aunque no tengas página web, este perfil te permite aparecer en Google y Maps. Google ordena los resultados locales por <strong>relevancia, distancia y prominencia</strong>, así que nadie puede garantizarte el primer lugar.
+                </p>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col justify-between gap-7">
+                <div className="bg-rose-950/30 border border-rose-500/40 rounded-3xl p-7">
+                  <span className="text-xs font-black uppercase text-rose-400 block mb-1">El Error Común</span>
+                  <p className="text-base text-slate-200">Tener el perfil creado, pero con el horario equivocado, sin fotos reales y con reseñas sin responder.</p>
+                </div>
+
+                <div className="prompt-box relative p-7 border-2 border-[#25D366]/60">
+                  <${CopyButton} text=${msgResena} />
+                  <span className="text-xs font-black uppercase text-[#25D366] block mb-2 pr-24">Cómo Pedir una Reseña (Copiable)</span>
+                  <p className="text-base text-emerald-200 leading-relaxed">«${msgResena}»</p>
+                </div>
+
+                <div className="bg-amber-950/30 border-l-4 border-[#f59e0b] p-6 rounded-2xl">
+                  <p className="text-sm text-amber-100 mb-3">
+                    <strong className="text-[#f59e0b]">⚠️ Cuidado con las reglas de Google:</strong> Google prohíbe ofrecer descuentos, regalos o pagos a cambio de reseñas, y tampoco permite pedirlas solo a los clientes contentos.
+                  </p>
+                  <p className="text-sm text-white font-bold">
+                    ✏️ Tu tarea: busca ahora tu tienda en Google y anota lo primero que corregirías.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 10. ESTRATEGIA 7 · VENDE EN VIVO */
+    const SeccionEstrategia7 = () => {
+      const vivo30 = [
+        ["0–3 min", "Saluda, di el tema y la promesa: «Hoy te digo si esta pieza le queda a tu carro»."],
+        ["3–12 min", "Muestra tres piezas físicas y explica el síntoma de cada una."],
+        ["12–22 min", "Responde consultas: «Escribe la marca, el modelo y el año»."],
+        ["22–27 min", "Presenta el kit o la oferta del día, con precio y stock reales."],
+        ["27–30 min", "Indica claramente cómo separar el pedido por WhatsApp."]
+      ];
+
+      return html`
+        <section id="e7" className="bg-[#0a0a0a] border-t-4 border-rose-500 slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-rose-400 uppercase tracking-[0.2em] block mb-3">Estrategia 7 · Que Confíen</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Vende en Vivo (LIVE)</h2>
+              <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+                <strong className="text-white">En una frase:</strong> el vivo resuelve en un minuto la duda que un video no alcanza a responder. <span className="text-rose-400">Error común: encender la cámara sin plan y esperar que entren clientes.</span>
+              </p>
+            </div>
+
+            <div className="grid lg:grid-cols-12 gap-10 mb-10">
+              <div className="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+                <h3 className="text-2xl font-black text-white mb-6">La Estructura de un Vivo de 30 Minutos</h3>
+                <div className="space-y-4">
+                  ${vivo30.map(([m, q], i) => html`
+                    <div key=${i} className="bg-[#16161a] border border-slate-800 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center gap-4">
+                      <span className="bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono font-black px-4 py-1.5 rounded-xl text-sm shrink-0 text-center">${m}</span>
+                      <p className="text-base text-slate-200 font-medium">${q}</p>
+                    </div>
+                  `)}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+                <div className="bg-slate-900 border-2 border-rose-500/50 rounded-[2rem] p-7">
+                  <span className="text-xs font-black uppercase text-rose-400 block mb-2">Regla de Privacidad y Dinámica</span>
+                  <p className="text-base text-slate-200 leading-relaxed">
+                    Repite el tema cada cinco minutos, porque siempre entra gente nueva. Pide <strong>marca, modelo y año en el chat</strong>, pero <strong>la placa solo por mensaje privado</strong>.
+                  </p>
+                </div>
+
+                <div className="bg-slate-900 border border-slate-800 rounded-[2rem] p-7">
+                  <span className="text-xs font-black uppercase text-[#25D366] block mb-2">El Cobro en Perú</span>
+                  <p className="text-base text-slate-200 leading-relaxed">
+                    Hoy, el camino práctico en Perú es <strong>mostrar en vivo y cerrar por WhatsApp</strong> con tus medios de pago habituales. La compra dentro de TikTok depende de TikTok Shop, que todavía no figura como disponible oficialmente en el país.
+                  </p>
+                </div>
+
+                <div className="bg-slate-900 border border-slate-800 rounded-[2rem] p-7">
+                  <span className="text-xs font-black uppercase text-[#f59e0b] block mb-2">Antes de Transmitir</span>
+                  <p className="text-sm text-slate-300 mb-3">
+                    Debes ser mayor de 18 años y cumplir el requisito de seguidores, que puede variar. Compruébalo directamente en la app, en la sección LIVE.
+                  </p>
+                  <p className="text-sm text-amber-200 font-bold">
+                    ✏️ Tu tarea: elige el tema, el día y las tres piezas de tu primer vivo.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 11. ESTRATEGIA 8 · PAGA POR LO QUE YA FUNCIONÓ */
+    const SeccionEstrategia8 = () => html`
+      <section id="e8" className="bg-[#111827] border-t-4 border-[#25D366] slide-container">
+        <div className="container mx-auto px-6 max-w-[1400px]">
+          <div className="text-center mb-14">
+            <span className="text-sm font-black text-[#25D366] uppercase tracking-[0.2em] block mb-3">Estrategia 8 · Que Compren</span>
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Paga por lo que Ya Funcionó</h2>
+            <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+              <strong className="text-white">En una frase:</strong> la publicidad no arregla un mal video; multiplica uno bueno. <span className="text-rose-400">Error común: promocionar un flyer con todas las ofertas sin saber qué se busca.</span>
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-10 mb-12">
+            <div className="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+              <span className="text-xs font-black uppercase text-[#00aeef] block mb-2">Cómo Elegir y Escalar en 5 Pasos</span>
+              <p className="text-base text-amber-200 font-bold bg-[#16161a] p-4 rounded-2xl border border-[#f59e0b]/40 mb-6">
+                No elijas el video con más vistas, sino el que generó <strong>más preguntas de compra</strong>: «¿precio?», «¿tienes para mi carro?», «¿dónde están?».
+              </p>
+              <ol className="space-y-3 text-base text-slate-200">
+                <li><strong>1.</strong> Publica varios videos y observa cuáles traen consultas reales.</li>
+                <li><strong>2.</strong> Convierte el mejor en anuncio usando <strong>Spark Ads</strong> en TikTok.</li>
+                <li><strong>3.</strong> Dirígelo a WhatsApp (si tu cuenta ofrece esa opción) o a tu perfil.</li>
+                <li><strong>4.</strong> Limita la zona geográfica a los lugares donde realmente entregas.</li>
+                <li><strong>5.</strong> Compara resultados tras varios días y no cambies todo a la vez.</li>
+              </ol>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col justify-between gap-8">
+              <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 shadow-xl">
+                <h3 className="text-2xl font-black text-white mb-5">Cuándo Conviene Cada Plataforma</h3>
+                <div className="space-y-4">
+                  <div className="bg-[#16161a] p-4 rounded-2xl border-l-4 border-[#00aeef]">
+                    <strong className="text-[#00aeef] block">TikTok Ads</strong>
+                    <span className="text-sm text-slate-200">Para ampliar el alcance de un video orgánico que ya despertó interés.</span>
+                  </div>
+                  <div className="bg-[#16161a] p-4 rounded-2xl border-l-4 border-[#25D366]">
+                    <strong className="text-[#25D366] block">Meta Ads (Facebook e Instagram)</strong>
+                    <span className="text-sm text-slate-200">Para recibir conversaciones en WhatsApp y volver a mostrarte a quien ya interactuó.</span>
+                  </div>
+                  <div className="bg-[#16161a] p-4 rounded-2xl border-l-4 border-[#f59e0b]">
+                    <strong className="text-[#f59e0b] block">Facebook Marketplace</strong>
+                    <span className="text-sm text-slate-200">Canal gratuito para quien ya busca la pieza específica (no es un anuncio pagado).</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-emerald-950/30 border-2 border-[#25D366] rounded-[2rem] p-7">
+                <span className="text-xs font-black uppercase text-[#25D366] block mb-2">La Cuenta que Importa (Divide por Ventas, no por Vistas)</span>
+                <div className="grid grid-cols-3 gap-3 text-center my-4">
+                  <div className="bg-slate-900 p-3 rounded-xl"><span className="text-xl font-black text-white block">S/200</span><span className="text-xs text-slate-400">Inversión</span></div>
+                  <div className="bg-slate-900 p-3 rounded-xl"><span className="text-xl font-black text-[#00aeef] block">S/5</span><span className="text-xs text-slate-400">40 conversaciones</span></div>
+                  <div className="bg-slate-900 p-3 rounded-xl"><span className="text-xl font-black text-[#25D366] block">S/25</span><span className="text-xs text-slate-400">8 ventas cerradas</span></div>
+                </div>
+                <p className="text-sm text-slate-200 mb-3">
+                  Si tu ganancia promedio por venta es mayor que S/25, la campaña se paga sola.
+                </p>
+                <p className="text-sm text-amber-200 font-bold">
+                  ✏️ Tu tarea: anota tu ganancia promedio por venta. Ese es el límite de lo que puedes pagar por conseguirla.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    /* 12. ESTRATEGIA 9 · WHATSAPP QUE VENDE */
+    const SeccionEstrategia9 = () => {
+      const escalera = [
+        ["Paso 1", "WhatsApp Business", "Perfil, catálogo, etiquetas y respuestas rápidas", "Desde hoy"],
+        ["Paso 2", "Meta Business Agent", "Respuestas automáticas con IA y derivación a una persona", "Cuando pierdes mensajes fuera de horario"],
+        ["Paso 3", "CRM", "Ver quién preguntó, qué vehículo tiene, quién atiende y en qué etapa está", "Cuando atienden varias personas"],
+        ["Paso 4", "API oficial de WhatsApp", "Varios agentes, automatización y envíos con autorización", "Cuando el volumen ya lo exige"]
+      ];
+
+      return html`
+        <section id="e9" className="bg-[#0a0a0a] border-t-4 border-[#25D366] slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-[#25D366] uppercase tracking-[0.2em] block mb-3">Estrategia 9 · Que Compren</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-6">WhatsApp que Vende</h2>
+              <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+                <strong className="text-white">En una frase:</strong> TikTok trae la pregunta, pero la venta se gana o se pierde en la respuesta. <span className="text-rose-400">Error común: contestar solo «S/180» y no volver a escribir.</span>
+              </p>
+            </div>
+
+            <!-- A. Orden y B. Antes y Después -->
+            <div className="grid lg:grid-cols-12 gap-10 mb-12">
+              <div className="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 shadow-xl">
+                <span className="text-xs font-black uppercase text-[#25D366] block mb-2">A. El Orden de la Conversación</span>
+                <h3 className="text-2xl font-black text-white mb-5">6 Pasos para Cerrar en WhatsApp</h3>
+                <ol className="space-y-3 text-base text-slate-200">
+                  <li><strong>1. Responde rápido:</strong> meta de menos de 5 minutos en horario de atención (el cliente suele escribir a varias tiendas).</li>
+                  <li><strong>2. Pide tres datos:</strong> placa o VIN, foto de la pieza y distrito.</li>
+                  <li><strong>3. Verifica compatibilidad</strong> antes de dar por cerrada la venta.</li>
+                  <li><strong>4. Presenta dos opciones:</strong> con marca, garantía, precio y entrega.</li>
+                  <li><strong>5. Propón el siguiente paso:</strong> recojo, envío o separación.</li>
+                  <li><strong>6. Haz seguimiento</strong> si no responde.</li>
+                </ol>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col justify-between gap-6">
+                <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 shadow-xl">
+                  <span className="text-xs font-black uppercase text-[#f59e0b] block mb-4">B. Antes y Después de la Primera Respuesta</span>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="bg-rose-950/30 border border-rose-500/40 p-5 rounded-2xl">
+                      <span className="text-xs font-black uppercase text-rose-400 block mb-2">❌ Antes</span>
+                      <p className="text-xs text-slate-300 mb-2">Cliente: «¿Precio de pastillas para Yaris?»</p>
+                      <p className="text-sm text-white font-bold mb-2">Tienda: «S/180»</p>
+                      <p className="text-xs text-rose-300 italic">Fin de la conversación.</p>
+                    </div>
+                    <div className="bg-emerald-950/30 border border-[#25D366]/60 p-5 rounded-2xl">
+                      <span className="text-xs font-black uppercase text-[#25D366] block mb-2">✅ Después</span>
+                      <p className="text-xs text-emerald-100 leading-relaxed mb-2">
+                        «Hola, te ayudo. El Yaris lleva medidas distintas según el año y la versión. Mándame tu placa y una foto de la pieza, y te confirmo cuál le queda antes de que pagues. ¿En qué distrito estás?»
+                      </p>
+                      <p className="text-xs text-emerald-400 font-bold">Hay datos, confianza y siguiente paso.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-900 border border-[#00aeef]/50 rounded-[2rem] p-6">
+                  <span className="text-xs font-black uppercase text-[#00aeef] block mb-1">C. Cómo Verificar Compatibilidad (Sunarp + VIN)</span>
+                  <p className="text-sm text-slate-200 leading-relaxed">
+                    La <strong>Consulta Vehicular de Sunarp</strong> es gratuita por internet y, con la placa, muestra marca, modelo, VIN y número de motor. Con el VIN buscas la pieza en el catálogo del fabricante o proveedor, y confirmas año, versión y foto de la pieza retirada.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- D. La escalera + E. Qué anotar -->
+            <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl mb-10 overflow-x-auto">
+              <h3 className="text-2xl font-black text-white mb-6">D. La Escalera: Crece por Pasos</h3>
+              <table className="w-full text-left border-collapse text-sm sm:text-base mb-6">
+                <thead>
+                  <tr className="border-b-2 border-slate-700 text-slate-400 uppercase text-xs">
+                    <th className="py-3 px-3">Paso</th>
+                    <th className="py-3 px-3 text-[#25D366]">Herramienta</th>
+                    <th className="py-3 px-3">Para qué sirve</th>
+                    <th className="py-3 px-3 text-[#00aeef]">Cuándo dar el paso</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800">
+                  ${escalera.map(([p, h, pq, c], i) => html`
+                    <tr key=${i}>
+                      <td className="py-3.5 px-3 font-black text-white">${p}</td>
+                      <td className="py-3.5 px-3 font-black text-emerald-300">${h}</td>
+                      <td className="py-3.5 px-3 text-slate-200">${pq}</td>
+                      <td className="py-3.5 px-3 text-sky-300 font-semibold">${c}</td>
+                    </tr>
+                  `)}
+                </tbody>
+              </table>
+              <div className="grid md:grid-cols-2 gap-6 text-sm">
+                <div className="bg-rose-950/20 border border-rose-500/40 p-5 rounded-2xl text-slate-200">
+                  <strong className="text-rose-400 block mb-1">Sobre los bloqueos de WhatsApp:</strong>
+                  Muchos números se bloquean por envíos masivos no solicitados o programas no oficiales. La API oficial reduce ese riesgo, pero no lo elimina si los clientes reportan tus mensajes. La regla es escribir solo a quien lo pidió y dejarle salir con facilidad.
+                </div>
+                <div className="bg-[#16161a] border border-slate-800 p-5 rounded-2xl text-slate-200">
+                  <strong className="text-[#00aeef] block mb-1">E. Qué anotar de cada cliente:</strong>
+                  Nombre · vehículo, año y versión · kilometraje · pieza consultada · distrito · cómo nos encontró · etapa (nuevo, cotizado, separado, vendido, perdido) · próxima fecha de contacto.
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-amber-950/30 border border-[#f59e0b]/60 p-5 rounded-2xl text-center text-base text-amber-200 font-bold">
+              ✏️ Tu tarea: guarda hoy como respuesta rápida en WhatsApp Business el mensaje que pide los tres datos (placa/VIN, foto de la pieza y distrito).
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 13. ESTRATEGIA 10 · QUE VUELVAN Y TE RECOMIENDEN */
+    const SeccionEstrategia10 = () => html`
+      <section id="e10" className="bg-[#111827] border-t-4 border-purple-500 slide-container">
+        <div className="container mx-auto px-6 max-w-[1400px]">
+          <div className="text-center mb-14">
+            <span className="text-sm font-black text-purple-400 uppercase tracking-[0.2em] block mb-3">Estrategia 10 · Que Vuelvan</span>
+            <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Que Vuelvan y te Recomienden</h2>
+            <p className="text-xl md:text-2xl text-slate-300 max-w-4xl mx-auto">
+              <strong className="text-white">En una frase:</strong> la primera venta cuesta; la segunda se programa. <span className="text-rose-400">Error común: entregar la pieza y no volver a hablar con el cliente.</span>
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 mb-12">
+            <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2.5rem] shadow-xl">
+              <span className="text-xs font-black uppercase text-purple-400 block mb-2">Forma 1 · Ticket Promedio</span>
+              <h3 className="text-2xl font-black text-white mb-3">Vende el mantenimiento, no la pieza suelta</h3>
+              <p className="text-base text-slate-300 leading-relaxed">
+                Por ejemplo, ofrece aceite y filtros, o pastillas junto con líquido de frenos, siempre según lo que indique el manual del fabricante o el técnico.
+              </p>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2.5rem] shadow-xl">
+              <span className="text-xs font-black uppercase text-[#00aeef] block mb-2">Forma 2 · Recompra Programada</span>
+              <h3 className="text-2xl font-black text-white mb-3">Programa el recordatorio por kilometraje</h3>
+              <p className="text-base text-slate-300 leading-relaxed">
+                Anota el kilometraje actual del vehículo y pregunta con naturalidad: <strong>«¿Te aviso cuando te toque la próxima revisión?»</strong>.
+              </p>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2.5rem] shadow-xl">
+              <span className="text-xs font-black uppercase text-[#f59e0b] block mb-2">Forma 3 · Ventas Recurrentes B2B</span>
+              <h3 className="text-2xl font-black text-white mb-3">Crea una red de talleres aliados</h3>
+              <p className="text-base text-slate-300 leading-relaxed">
+                Ofrece stock confirmado en minutos, entrega rápida a su taller y <strong>una persona fija que los atienda</strong> para que no expliquen lo mismo cada vez.
+              </p>
+            </div>
+
+            <div className="bg-slate-900 border border-slate-800 p-8 rounded-[2.5rem] shadow-xl">
+              <span className="text-xs font-black uppercase text-[#25D366] block mb-2">Forma 4 · Postventa y Reseñas</span>
+              <h3 className="text-2xl font-black text-white mb-3">Pregunta a los dos o tres días si quedó bien</h3>
+              <p className="text-base text-slate-300 leading-relaxed">
+                Es el mejor momento para confirmar que la pieza funcionó perfecto, resolver rápido cualquier imprevisto o pedir una reseña en Google.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-amber-950/30 border border-[#f59e0b]/60 p-6 rounded-2xl text-center text-base text-amber-200 font-bold">
+            ✏️ Tu tarea: arma un kit complementario con tu repuesto principal y escribe qué fecha o kilometraje marcará el siguiente contacto.
+          </div>
+        </div>
+      </section>
+    `;
+
+    /* 14. MIDE LO QUE DE VERDAD VENDE Y TU PLAN DE 7 DÍAS */
+    const SeccionMedicionYPlan7Dias = () => {
+      const plan7 = [
+        ["Día 1", "Corrige tu perfil de TikTok y tu Perfil de Empresa en Google", "45 min"],
+        ["Día 2", "Elige un repuesto y busca cinco preguntas en Creator Search Insights", "30 min"],
+        ["Día 3", "Graba y publica el video del síntoma", "45 min"],
+        ["Día 4", "Guarda tus respuestas rápidas en WhatsApp Business", "30 min"],
+        ["Día 5", "Graba la comparación entre la pieza gastada y la nueva", "45 min"],
+        ["Día 6", "Escribe a las cotizaciones que no respondieron y pide reseñas", "30 min"],
+        ["Día 7", "Responde un comentario con un video y anota tus cuatro números", "45 min"]
+      ];
+
+      return html`
+        <section id="plan-7-dias" className="bg-[#0a0a0a] border-t-4 border-[#f59e0b] slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-[#f59e0b] uppercase tracking-[0.2em] block mb-3">Medición y Ejecución Inmediata</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-6">Mide lo que Vende y Tu Plan de 7 Días</h2>
+              <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+                Las vistas alegran, pero las ventas pagan la planilla. Empieza preguntando «¿cómo nos encontraste?» y anotando cuatro números cada semana.
+              </p>
+            </div>
+
+            <!-- Medición + Windsor.ai -->
+            <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl mb-14">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-6 text-center">
+                <div className="bg-[#16161a] border border-slate-800 p-6 rounded-2xl">
+                  <span className="text-xs font-black uppercase text-slate-400 block mb-1">Consultas</span>
+                  <span className="text-4xl font-black text-white">40</span>
+                </div>
+                <div className="bg-[#16161a] border border-slate-800 p-6 rounded-2xl">
+                  <span className="text-xs font-black uppercase text-[#00aeef] block mb-1">Cotizaciones</span>
+                  <span className="text-4xl font-black text-[#00aeef]">25</span>
+                </div>
+                <div className="bg-[#16161a] border border-slate-800 p-6 rounded-2xl">
+                  <span className="text-xs font-black uppercase text-[#25D366] block mb-1">Ventas</span>
+                  <span className="text-4xl font-black text-[#25D366]">8</span>
+                </div>
+                <div className="bg-[#16161a] border border-slate-800 p-6 rounded-2xl">
+                  <span className="text-xs font-black uppercase text-purple-400 block mb-1">Recompras</span>
+                  <span className="text-4xl font-black text-purple-400">2</span>
+                </div>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 text-sm sm:text-base text-slate-200">
+                <div className="bg-[#16161a] p-5 rounded-2xl border-l-4 border-[#00aeef]">
+                  <strong>Cómo leerlo:</strong> Si el primer paso (consultas → cotizaciones) es bajo, responde más rápido y mejor; si el segundo (cotizaciones → ventas) es bajo, revisa tu cotización y seguimiento.
+                </div>
+                <div className="bg-[#16161a] p-5 rounded-2xl border-l-4 border-purple-500">
+                  <strong>Siguiente nivel con Windsor.ai:</strong> Cuando ese hábito ya exista, <strong>Windsor.ai</strong> reúne los datos de TikTok y tus anuncios en un solo tablero para ver qué temas retienen y dónde conviene invertir.
+                </div>
+              </div>
+            </div>
+
+            <!-- Plan de 7 días -->
+            <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl mb-10 overflow-x-auto">
+              <h3 className="text-2xl font-black text-white mb-6">Tu Plan de Acción de 7 Días</h3>
+              <table className="w-full text-left border-collapse text-sm sm:text-base">
+                <thead>
+                  <tr className="border-b-2 border-slate-700 text-slate-400 uppercase text-xs">
+                    <th className="py-3 px-4 w-28">Día</th>
+                    <th className="py-3 px-4 text-[#f59e0b]">Acción concreta</th>
+                    <th className="py-3 px-4 w-44 text-right text-[#00aeef]">Tiempo aprox.</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800">
+                  ${plan7.map(([d, a, t], i) => html`
+                    <tr key=${i} className="hover:bg-slate-800/40">
+                      <td className="py-4 px-4 font-black text-white">${d}</td>
+                      <td className="py-4 px-4 text-slate-200 font-medium">${a}</td>
+                      <td className="py-4 px-4 text-right font-mono font-bold text-sky-300">${t}</td>
+                    </tr>
+                  `)}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="bg-gradient-to-r from-[#f59e0b] to-[#d97706] rounded-[2rem] p-7 text-slate-950 text-center shadow-2xl">
+              <span className="bg-slate-950 text-[#f59e0b] text-xs font-black uppercase tracking-widest px-4 py-1.5 rounded-full inline-block mb-3">Prioridad Absoluta</span>
+              <p className="text-lg sm:text-xl font-black max-w-4xl mx-auto">
+                Si solo puedes hacer tres cosas esta semana: 1) publica un video que empiece con un síntoma, 2) pide la placa en la primera respuesta y 3) vuelve a escribir a quien ya cotizó.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 15. KIT TURBOVENTAS A · HOJA TURBOVENTAS INTERACTIVA */
+    const SeccionKitHojaTurboVentas = () => {
+      const campos = [
+        "1. Mi descripción de TikTok:",
+        "2. La cara de mi marca y su primer tema:",
+        "3. La primera frase de mi video:",
+        "4. Video para el avatar / video para grabar yo:",
+        "5. Mi título con síntoma o pieza + modelo + año + distrito:",
+        "6. Lo primero que corregiré en Google:",
+        "7. Tema y fecha de mi primer vivo:",
+        "8. Mi ganancia promedio por venta (S/):",
+        "9. Mi mensaje para pedir los tres datos:",
+        "10. Mi kit y cuándo volveré a escribir:"
+      ];
+
+      const [respuestas, setRespuestas] = useState(Array(10).fill(""));
+      const [marcadas, setMarcadas] = useState(Array(10).fill(false));
+
+      const toggleCheck = (idx) => {
+        const next = [...marcadas];
+        next[idx] = !next[idx];
+        setMarcadas(next);
+      };
+
+      const updateResp = (idx, val) => {
+        const next = [...respuestas];
+        next[idx] = val;
+        setRespuestas(next);
+      };
+
+      const textoHoja = "HOJA TURBOVENTAS AUTOMOTRIZ\n\n" + campos.map((c, i) => `${marcadas[i] ? "[★ ESTA SEMANA] " : "[ ] "}${c} ${respuestas[i] || "______"}`).join("\n");
+
+      return html`
+        <section id="kit" className="bg-[#111827] border-t-4 border-[#f59e0b] slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="bg-[#f59e0b] text-[#0f172a] text-xs font-black uppercase tracking-[0.2em] px-5 py-2 rounded-full inline-block mb-4">Kit TurboVentas · Herramienta A</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-4">Hoja TurboVentas Interactiva</h2>
+              <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+                Completa una línea por estrategia, marca las <strong>tres que harás esta semana</strong> y copia tu plan listo para guardar en tu celular.
+              </p>
+            </div>
+
+            <div className="bg-slate-900 border-2 border-[#f59e0b]/50 rounded-[2.5rem] p-6 sm:p-10 shadow-2xl relative">
+              <${CopyButton} text=${textoHoja} colorClass="bg-[#f59e0b] hover:bg-white text-[#0f172a]" />
+              <h3 className="text-xl sm:text-2xl font-black text-white mb-6 pr-28">Completa tu Plan y Marca tus 3 Prioridades</h3>
+              <div className="space-y-4">
+                ${campos.map((c, i) => html`
+                  <div key=${i} className=${`p-4 rounded-2xl border transition-colors flex flex-col md:flex-row md:items-center gap-4 ${marcadas[i] ? 'bg-amber-950/30 border-[#f59e0b]' : 'bg-[#16161a] border-slate-800'}`}>
+                    <button
+                      type="button"
+                      onClick=${() => toggleCheck(i)}
+                      className=${`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase transition-colors ${marcadas[i] ? 'bg-[#f59e0b] text-[#0f172a]' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+                    >
+                      <${CheckSquare} className="w-4 h-4"/> ${marcadas[i] ? "Esta semana" : "Marcar"}
+                    </button>
+                    <label className="text-sm sm:text-base font-bold text-white md:w-2/5 shrink-0">${c}</label>
+                    <input
+                      type="text"
+                      value=${respuestas[i]}
+                      onChange=${(e) => updateResp(i, e.target.value)}
+                      placeholder="Escribe tu respuesta aquí..."
+                      className="w-full bg-slate-950 border border-slate-700 focus:border-[#00aeef] rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+                    />
+                  </div>
+                `)}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 16. KIT TURBOVENTAS B · 20 GANCHOS PARA REPUESTOS */
+    const SeccionKitGanchos = () => {
+      const categorias = [
+        {
+          tit: "Síntomas (1 al 5)",
+          col: "text-rose-400",
+          list: [
+            "1. «¿Tu carro chilla cuando frenas?»",
+            "2. «Si tu timón vibra en la pista, mira esto antes de viajar».",
+            "3. «¿Tu carro demora en encender por las mañanas?»",
+            "4. «¿Suena al pasar un rompemuelle? Puede venir de aquí».",
+            "5. «Se prendió esta luz en tu tablero: no la ignores»."
+          ]
+        },
+        {
+          tit: "Evitar un Error (6 al 10)",
+          col: "text-[#f59e0b]",
+          list: [
+            "6. «No compres este repuesto sin revisar este dato».",
+            "7. «Mismo modelo, mismo año y, aun así, no le quedó. Te explico por qué».",
+            "8. «Antes de cambiar la batería, revisa esto».",
+            "9. «Lo barato te puede hacer pagar dos veces la mano de obra».",
+            "10. «Tres preguntas que debes hacer antes de pagar un repuesto»."
+          ]
+        },
+        {
+          tit: "Comparación y Confianza (11 al 15)",
+          col: "text-[#00aeef]",
+          list: [
+            "11. «Una es original y la otra no. ¿Cuál es cuál?»",
+            "12. «Así se ve un filtro que debió cambiarse hace meses».",
+            "13. «¿Original o alternativo? Depende de esto».",
+            "14. «Te muestro cómo verificamos una pieza antes de venderla».",
+            "15. «Me preguntaron en los comentarios si tengo para Hilux 2015. Aquí está la respuesta»."
+          ]
+        },
+        {
+          tit: "Talleres y Flotas (16 al 18)",
+          col: "text-[#25D366]",
+          list: [
+            "16. «Maestro, ¿tienes el carro en el elevador y te falta la pieza?»",
+            "17. «Si manejas tres camionetas o más, este control te puede ayudar».",
+            "18. «Tu unidad parada también cuesta. Así la organizamos»."
+          ]
+        },
+        {
+          tit: "Ubicación y Stock (19 y 20)",
+          col: "text-purple-400",
+          list: [
+            "19. «¿Buscas repuestos en Surquillo? Te muestro cómo llegar».",
+            "20. «Llegó la pieza que nos pedían todas las semanas»."
+          ]
+        }
+      ];
+
+      return html`
+        <section id="ganchos" className="bg-[#0a0a0a] border-t border-slate-800 slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-[#00aeef] uppercase tracking-[0.2em] block mb-3">Kit TurboVentas · Herramienta B</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-4">20 Ganchos para Repuestos</h2>
+              <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+                Usa solo los que sean verdad en tu tienda y adáptalos a los modelos que más vendes.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              ${categorias.map((c, i) => html`
+                <div key=${i} className=${`prompt-box relative p-8 ${i === 4 ? 'md:col-span-2' : ''}`}>
+                  <${CopyButton} text=${c.list.join("\n")} />
+                  <h3 className=${`text-xl font-black uppercase ${c.col} mb-4 pr-24`}>${c.tit}</h3>
+                  <ul className="space-y-2.5 text-base text-slate-100 font-sans leading-relaxed">
+                    ${c.list.map((it, j) => html`<li key=${j}>${it}</li>`)}
+                  </ul>
+                </div>
+              `)}
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 17. KIT TURBOVENTAS C · CINCO GUIONES LISTOS PARA ADAPTAR */
+    const SeccionKitGuiones = () => {
+      const guiones5 = [
+        {
+          tit: "1. Guion de Síntoma",
+          col: "text-rose-400",
+          txt: "«¿Suena tu carro cuando pasas un rompemuelle? Puede haber una pieza de la suspensión gastada, y conviene revisarla antes de un viaje largo. Pide que tu técnico ubique de dónde viene el ruido y no compres a ciegas. Cuando sepas qué pieza es, mándame la foto y la placa. Te confirmo cuál le queda a tu carro y te doy dos opciones»."
+        },
+        {
+          tit: "2. Guion de Error Caro",
+          col: "text-[#f59e0b]",
+          txt: "«Mismo modelo, mismo año y la pieza no le quedó. ¿Por qué? Porque algunos carros cambian de medida según la versión o el motor. Por eso, antes de pagar, nosotros verificamos tres cosas: la placa, la foto de tu pieza y la versión. Te toma un minuto y te puede ahorrar una devolución. Escríbeme y lo revisamos juntos»."
+        },
+        {
+          tit: "3. Guion Original o Alternativo",
+          col: "text-[#00aeef]",
+          txt: "«¿Original o alternativo? Depende del uso, del presupuesto y de la marca que elijas. Esta es la original y esta es una alternativa con garantía. La diferencia no está solo en el precio. Cuéntame qué carro tienes y cuánto lo usas, y te explico cuál te conviene, sin venderte de más»."
+        },
+        {
+          tit: "4. Guion Cómo Llegar",
+          col: "text-purple-400",
+          txt: "«¿Vienes por un repuesto y no conoces la zona? Estás en la avenida [nombre], caminas dos cuadras y, frente a [referencia], nos encuentras. Antes de venir, mándame tu placa. Así verificamos el stock y, cuando llegues, tu pieza ya está separada»."
+        },
+        {
+          tit: "5. Guion para Talleres",
+          col: "text-[#25D366]",
+          txt: "«Maestro, si tienes el carro en el elevador, cada minuto cuenta. Mándanos la foto y el VIN, y te confirmamos stock, marca y tiempo de entrega. Trabajamos con una persona fija para talleres, para que no expliques lo mismo cada vez. Escríbenos y guarda nuestro número»."
+        }
+      ];
+
+      return html`
+        <section id="guiones" className="bg-[#111827] border-t border-slate-800 slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-emerald-400 uppercase tracking-[0.2em] block mb-3">Kit TurboVentas · Herramienta C</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-4">Cinco Guiones Listos para Adaptar</h2>
+              <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+                Copia, cambia las palabras entre corchetes por los datos de tu tienda y grábalos esta semana.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              ${guiones5.map((g, i) => html`
+                <div key=${i} className=${`prompt-box relative p-8 ${i === 4 ? 'md:col-span-2' : ''}`}>
+                  <${CopyButton} text=${g.txt} />
+                  <h3 className=${`text-xl font-black uppercase ${g.col} mb-4 pr-24`}>${g.tit}</h3>
+                  <p className="text-base sm:text-lg text-slate-100 font-sans leading-relaxed">${g.txt}</p>
+                </div>
+              `)}
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 18. KIT TURBOVENTAS D · 10 MENSAJES DE WHATSAPP */
+    const SeccionKitMensajesWA = () => {
+      const mensajes10 = [
+        {
+          tit: "1. Primera respuesta",
+          txt: "Hola, [nombre]. Te ayudo con tu repuesto. Para confirmar que le quede a tu carro, mándame por favor: 1) placa o VIN, 2) foto de la pieza y 3) tu distrito."
+        },
+        {
+          tit: "2. Si no conoce la pieza",
+          txt: "No hay problema. Cuéntame qué sientes o escuchas y en qué momento ocurre. Te puedo orientar, pero conviene que tu técnico lo confirme antes de comprar."
+        },
+        {
+          tit: "3. Mientras verificas",
+          txt: "Gracias, [nombre]. Ya tengo tus datos. Estoy revisando compatibilidad y stock, y te respondo antes de las [hora]."
+        },
+        {
+          tit: "4. Cotización (Dos opciones)",
+          txt: "[Nombre], estas son las opciones para tu [modelo, año y versión]:\nOpción A: [marca] · [garantía] · S/[precio]\nOpción B: [marca] · [garantía] · S/[precio]\nEntrega en [distrito]: [plazo y costo]. Precio válido hasta [fecha].\nTe recomiendo la [A o B] porque [razón]. ¿La separo para recojo o para envío?"
+        },
+        {
+          tit: "5. Seguimiento a las 24 horas",
+          txt: "Hola, [nombre]. ¿Pudiste revisar las opciones para tu [modelo]? Si tu técnico tiene alguna duda sobre la medida, la vemos juntos."
+        },
+        {
+          tit: "6. Seguimiento a los 3 días",
+          txt: "[Nombre], todavía tengo la opción de [marca] que te coticé. ¿Sigues necesitándola o ya lo resolviste? Así actualizo tu pedido."
+        },
+        {
+          tit: "7. Ante la objeción «Está caro»",
+          txt: "Te entiendo. Esta opción incluye [garantía o beneficio real]. Si buscas gastar menos, también tengo [alternativa], con [diferencia]. ¿Cuál se ajusta mejor a lo que necesitas?"
+        },
+        {
+          tit: "8. «Solo estaba preguntando»",
+          txt: "Perfecto, quedo atento. Te guardo la cotización hasta [fecha]. ¿Quieres que te avise si entra otra opción para tu carro?"
+        },
+        {
+          tit: "9. Después de la venta",
+          txt: "Hola, [nombre]. ¿La pieza quedó bien? Si necesitas algo, escríbeme por aquí. ¿Te gustaría que te recuerde tu próxima revisión?"
+        },
+        {
+          tit: "10. Taller aliado",
+          txt: "Maestro [nombre], soy [nombre], de [tienda]. Atendemos a talleres con confirmación de stock y entrega en [zona]. Mándeme la pieza que más le cuesta conseguir y le digo si la tenemos."
+        }
+      ];
+
+      return html`
+        <section id="mensajes-wa" className="bg-[#0a0a0a] border-t-4 border-[#25D366] slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-[#25D366] uppercase tracking-[0.2em] block mb-3">Kit TurboVentas · Herramienta D</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-4">10 Mensajes de WhatsApp Listos para Guardar</h2>
+              <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+                Guárdalos como respuestas rápidas en tu WhatsApp Business y adáptalos a cada cliente.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-7">
+              ${mensajes10.map((m, i) => html`
+                <div key=${i} className="prompt-box relative p-7 border border-[#25D366]/40">
+                  <${CopyButton} text=${m.txt} />
+                  <h3 className="text-lg font-black uppercase text-[#25D366] mb-3 pr-24">${m.tit}</h3>
+                  <p className="text-sm sm:text-base text-emerald-200 whitespace-pre-line font-sans leading-relaxed">${m.txt}</p>
+                </div>
+              `)}
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 19. KIT TURBOVENTAS E · 5 INSTRUCCIONES PARA LA IA */
+    const SeccionKitPromptsIA = () => {
+      const prompts5 = [
+        {
+          tit: "1. Ideas a partir de un repuesto",
+          col: "text-[#00aeef]",
+          txt: `Actúa como vendedor de repuestos en el Perú con experiencia en TikTok.\nProducto: [repuesto]. Vehículos: [modelos y años]. Distrito: [distrito].\nComprador: [dueño, taller o flota].\nDame 10 ideas de video que empiecen por un síntoma o una duda real.\nPara cada una escribe: gancho de máximo 12 palabras, qué mostrar y llamado final.\nNo diagnostiques con certeza, no inventes datos técnicos y no prometas resultados.`
+        },
+        {
+          tit: "2. Guion de 30 segundos",
+          col: "text-[#25D366]",
+          txt: `Escribe un guion hablado de 65 a 80 palabras sobre [tema] para [comprador].\nOrden: síntoma, consecuencia, qué revisar, razón para confiar y llamado.\nTermina con: «Mándame tu placa y te confirmo si le queda».\nUsa frases completas, tono cercano y palabras que se usan en el Perú.\nDatos reales que puedes usar: [marcas, garantía, años, ubicación].\nSi te falta un dato, déjalo entre corchetes.`
+        },
+        {
+          tit: "3. Descripción para que te encuentren (SEO)",
+          col: "text-[#f59e0b]",
+          txt: `Escribe la descripción de un TikTok sobre [tema].\nIncluye de forma natural: [síntoma o pieza], [modelo], [año] y [distrito].\nMáximo 2 frases, un llamado a WhatsApp y 3 hashtags relacionados.`
+        },
+        {
+          tit: "4. Clips con avatar en Google Flow",
+          col: "text-purple-400",
+          nota: "Cambia las tomas de la pieza por grabaciones reales de tu producto.",
+          txt: `Clip 1 (8 segundos): mi avatar, en un mostrador de repuestos, sostiene una pastilla de freno desgastada y habla a la cámara en español peruano:\n«¿Tu carro chilla cuando frenas? Puede que tus pastillas ya estén gastadas».\nCámara en mano estable, luz natural. Sin texto en pantalla y sin música.\n\nClip 2 (8 segundos): mi avatar, en el mismo lugar, señala dos pastillas sobre el mostrador y dice: «Mira la diferencia. Pide que tu técnico las revise antes de comprar».\nPlano más cerrado. Sin texto en pantalla y sin música.\n\nClip 3 (7 segundos): mi avatar mira a la cámara y dice:\n«Mándame tu placa y te confirmo cuál le queda». Sin texto en pantalla y sin música.`
+        },
+        {
+          tit: "5. Mejorar una conversación de WhatsApp",
+          col: "text-rose-400",
+          txt: `Revisa esta conversación de venta de repuestos. Ya quité nombres, teléfonos y placas.\n[pegar conversación]\nDime en qué momento se enfrió, qué dato faltó pedir y cómo debió continuar.\nEscribe una versión mejorada y un mensaje de seguimiento. No inventes stock ni precios.`
+        }
+      ];
+
+      return html`
+        <section id="prompts-ia" className="bg-[#111827] border-t-4 border-purple-500 slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-purple-400 uppercase tracking-[0.2em] block mb-3">Kit TurboVentas · Herramienta E</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-4">5 Instrucciones (Prompts) para la IA</h2>
+              <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+                Copia y pega estas instrucciones en tu asistente de IA o en Google Flow para ahorrar horas de redacción y producción.
+              </p>
+            </div>
+
+            <div className="space-y-8">
+              ${prompts5.map((p, i) => html`
+                <div key=${i} className="prompt-box relative p-8 border border-slate-700">
+                  <${CopyButton} text=${p.txt} />
+                  <h3 className=${`text-xl font-black uppercase ${p.col} mb-4 pr-24`}>${p.tit}</h3>
+                  <p className="text-sm sm:text-base text-slate-100 whitespace-pre-line leading-relaxed">${p.txt}</p>
+                  ${p.nota ? html`<p className="text-xs text-amber-300 font-sans font-bold mt-4">💡 Nota: ${p.nota}</p>` : null}
+                </div>
+              `)}
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    /* 20. LISTA DE CONTROL, PREGUNTAS FRECUENTES Y CIERRE */
+    const SeccionControlFAQsYCierre = () => {
+      const lista8 = [
+        "La primera frase contiene un problema o una duda.",
+        "Se ve la pieza real.",
+        "Dije el modelo, el año y el distrito cuando correspondía.",
+        "No afirmé una falla sin revisión técnica.",
+        "El precio, el stock y la garantía son reales.",
+        "No aparecen placas, rostros ni datos de clientes sin permiso.",
+        "Marqué el contenido promocional o generado con IA, si corresponde.",
+        "El final dice exactamente qué debe hacer el cliente."
+      ];
+
+      const [checks, setChecks] = useState(Array(8).fill(false));
+      const toggle = (i) => {
+        const next = [...checks];
+        next[i] = !next[i];
+        setChecks(next);
+      };
+
+      const faqs7 = [
+        ["¿Tengo que bailar o seguir tendencias?", "No. En repuestos funciona mejor mostrar, comparar y explicar con claridad."],
+        ["Me da vergüenza salir en cámara. ¿Cómo empiezo?", "Graba primero tus manos y la pieza con tu voz. Después muestra el rostro solo en el gancho y en el cierre."],
+        ["¿Debo poner el precio?", "Si es fijo y está vigente, ayuda. Si depende del vehículo, di que lo confirmas con la placa y no hagas esperar al cliente."],
+        ["¿Cuánto debo invertir en anuncios?", "Primero consigue un video que genere preguntas. Después prueba con un monto que puedas perder sin afectar la caja y compáralo con tu ganancia por venta."],
+        ["¿Sirve si vendo a talleres?", "Sí, pero cambia el mensaje: habla de stock, compatibilidad y tiempo de entrega."],
+        ["¿En cuánto tiempo veré ventas?", "Depende del producto, de la constancia y de la atención. Nadie serio puede prometerte una cifra. Lo que sí puedes medir desde la primera semana son las consultas y las cotizaciones."],
+        ["¿Puedo guardar los datos y escribir después?", "Sí, si el cliente sabe para qué los usarás y acepta. Pregúntalo, regístralo y deja de escribir cuando lo pida."]
+      ];
+
+      return html`
+        <section id="cierre" className="bg-[#0a0a0a] border-t-4 border-[#00aeef] slide-container">
+          <div className="container mx-auto px-6 max-w-[1400px]">
+            <div className="text-center mb-14">
+              <span className="text-sm font-black text-[#00aeef] uppercase tracking-[0.2em] block mb-3">Kit TurboVentas · Herramientas F y G</span>
+              <h2 className="text-4xl md:text-6xl font-black text-white mb-4">Lista de Control y Preguntas Frecuentes</h2>
+            </div>
+
+            <!-- Lista de control interactiva -->
+            <div className="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-xl mb-16">
+              <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+                <h3 className="text-2xl font-black text-white">Lista de Control Antes de Publicar (8 Verificaciones)</h3>
+                <span className="bg-[#25D366]/20 text-[#25D366] px-4 py-1.5 rounded-full text-sm font-black">
+                  ${checks.filter(Boolean).length} / 8 completados
+                </span>
+              </div>
+              <div className="grid md:grid-cols-2 gap-4">
+                ${lista8.map((item, i) => html`
+                  <button
+                    key=${i}
+                    type="button"
+                    onClick=${() => toggle(i)}
+                    className=${`text-left p-4 rounded-2xl border flex items-center gap-3.5 transition-all ${checks[i] ? 'bg-emerald-950/40 border-[#25D366] text-emerald-200' : 'bg-[#16161a] border-slate-800 text-slate-200 hover:border-slate-600'}`}
+                  >
+                    <${CheckSquare} className=${`w-6 h-6 shrink-0 ${checks[i] ? 'text-[#25D366]' : 'text-slate-500'}`}/>
+                    <span className=${`text-base font-semibold ${checks[i] ? 'line-through opacity-80' : ''}`}>${item}</span>
+                  </button>
+                `)}
+              </div>
+            </div>
+
+            <!-- 7 Preguntas frecuentes -->
+            <div className="mb-20">
+              <h3 className="text-2xl md:text-3xl font-black text-white mb-8 text-center">Preguntas Frecuentes</h3>
+              <div className="grid md:grid-cols-2 gap-6">
+                ${faqs7.map(([q, a], i) => html`
+                  <div key=${i} className=${`bg-slate-900 border border-slate-800 p-7 rounded-[2rem] shadow-xl ${i === 6 ? 'md:col-span-2' : ''}`}>
+                    <h4 className="text-lg font-black text-[#00aeef] mb-2.5">${q}</h4>
+                    <p className="text-base text-slate-200 leading-relaxed">${a}</p>
+                  </div>
+                `)}
+              </div>
+            </div>
+
+            <!-- Cierre Institucional con la foto oficial de Hugo López -->
+            <div className="bg-gradient-to-r from-[#1e3a8a] via-[#0f172a] to-[#1e3a8a] p-10 md:p-16 rounded-[3.5rem] border-2 border-[#00aeef]/60 shadow-[0_0_80px_rgba(0,174,239,0.25)]">
+              <div className="grid lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-4 flex flex-col items-center text-center">
+                  <div className="w-44 h-44 sm:w-48 sm:h-48 rounded-full border-[5px] border-[#00aeef] overflow-hidden shadow-[0_0_40px_rgba(0,174,239,0.5)] mb-6 bg-white">
+                    <img src=${HUGO_PHOTO} alt="Hugo Daniel López Huamán" className="w-full h-full object-cover object-top" />
+                  </div>
+                  <span className="text-sm font-black uppercase tracking-widest text-[#f59e0b]">Cierre de la Masterclass</span>
+                  <h3 className="text-2xl sm:text-3xl font-black text-white mt-1">Hugo Daniel López Huamán</h3>
+                  <p className="text-sm text-blue-200 mt-1">Asociación Automotriz del Perú — CEC-AAP</p>
+                </div>
+                <div className="lg:col-span-8 text-center lg:text-left space-y-6">
+                  <p className="text-xl md:text-2xl text-slate-200 font-medium leading-relaxed">
+                    «Empezamos con un carro que sonaba. Alguien vio un video, reconoció su problema, encontró tu tienda en Google, mandó su placa, recibió dos opciones claras, compró y ahora tiene un recordatorio para volver. Son 10 estrategias, pero es una sola venta.»
+                  </p>
+                  <p className="text-2xl md:text-3xl text-[#f59e0b] font-black leading-snug">
+                    «Mándame tu placa y te confirmo si le queda.»
+                  </p>
+                  <div className="pt-4">
+                    <a href="https://aap.org.pe/cecaap" target="_blank" rel="noreferrer" className="inline-flex items-center gap-4 bg-white text-[#1e3a8a] px-8 sm:px-10 py-5 rounded-full text-lg sm:text-xl font-black hover:bg-[#f59e0b] hover:text-white transition-all shadow-2xl">
+                      CENTRO DE CAPACITACIÓN CEC-AAP — AAP <${ArrowUpRight} className="w-6 h-6"/>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    };
+
+    const Footer = () => html`
+      <footer className="bg-[#0f172a] text-slate-400 pt-20 pb-12 border-t-[8px] border-[#f59e0b]">
+        <div className="container mx-auto px-6 text-center max-w-[1400px]">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-12 mb-16">
+            <div className="bg-white p-6 rounded-3xl shadow-lg inline-block">
+              <img src=${AAP_LOGO} alt="Logo Asociación Automotriz del Perú" className="h-20 w-auto object-contain" />
+            </div>
+            <div className="w-px h-24 bg-slate-700 hidden md:block"></div>
+            <div className="text-center md:text-left max-w-xl text-lg leading-relaxed">
+              <strong className="text-white block mb-2 text-2xl">TurboVentas Automotriz: Estrategias para Vender Más Repuestos por Redes</strong>
+              Masterclass Oficial · 17 de diciembre de 2026 · 1 hora 30 minutos · CEC-AAP — Asociación Automotriz del Perú.
+            </div>
+            <div className="w-px h-24 bg-slate-700 hidden md:block"></div>
+            <div className="flex items-center gap-4 bg-slate-900/90 border border-slate-700 p-4 rounded-3xl">
+              <img src=${HUGO_PHOTO} alt="Hugo Daniel López Huamán" className="w-16 h-16 rounded-full object-cover object-top border-2 border-[#00aeef] bg-white" />
+              <div className="text-left pr-2">
+                <span className="text-xs font-black uppercase text-[#00aeef] block">Docente</span>
+                <span className="text-lg font-black text-white">Hugo López</span>
+                <span className="text-xs text-[#f59e0b] font-semibold block">CEC-AAP · AAP</span>
+              </div>
+            </div>
+          </div>
+          <p className="text-base text-slate-500 border-t border-slate-800 pt-8">
+            © 2026 Asociación Automotriz del Perú (CEC-AAP) × Hugo Daniel López Huamán · Material Oficial para Participantes.<br/>
+            Prohibida la reproducción total o parcial sin autorización.
+          </p>
+        </div>
+      </footer>
+    `;
+
+    const App = () => html`
+      <div className="font-sans text-slate-100 bg-[#0a0a0a] scroll-smooth selection:bg-[#00aeef] selection:text-white">
+        <${Header} />
+        <${Hero} />
+        <${SeccionIdeaCentral} />
+        <${SeccionContextoYMapa} />
+        <${SeccionEstrategia1} />
+        <${SeccionEstrategia2} />
+        <${SeccionEstrategia3} />
+        <${SeccionEstrategia4} />
+        <${SeccionEstrategia5} />
+        <${SeccionEstrategia6} />
+        <${SeccionEstrategia7} />
+        <${SeccionEstrategia8} />
+        <${SeccionEstrategia9} />
+        <${SeccionEstrategia10} />
+        <${SeccionMedicionYPlan7Dias} />
+        <${SeccionKitHojaTurboVentas} />
+        <${SeccionKitGanchos} />
+        <${SeccionKitGuiones} />
+        <${SeccionKitMensajesWA} />
+        <${SeccionKitPromptsIA} />
+        <${SeccionControlFAQsYCierre} />
+        <${Footer} />
+      </div>
+    `;
+
+    createRoot(document.getElementById('root')).render(html`<${App} />`);
+  </script>
+</body>
+</html>
